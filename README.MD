@@ -57,7 +57,7 @@ This project serves as:
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/preschool_manager.git
+git clone https://github.com/mostafamohamed0010110-sys/preschool_manager.git
 ```
 
 2. Navigate into the project directory:
