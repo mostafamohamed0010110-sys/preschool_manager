@@ -1,0 +1,15 @@
+<!-- templates/child_confirm_delete.html -->
+{% extends 'KidTrack/base.html' %}
+
+{% block title %}Delete Child{% endblock %}
+{% block header %}Delete Child{% endblock %}
+
+{% block content %}
+<p>Are you sure you want to delete <strong>{{ object.name }}</strong>?</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    <a href="{% url 'child-list' %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

@@ -1,0 +1,41 @@
+
+{% extends 'KidTrack/base.html' %}
+
+{% block title %}Sessions{% endblock %}
+{% block header %}Sessions list{% endblock %}
+
+{% block content %}
+<a href="{% url 'session-add' %}" class="btn btn-success mb-3">Add New Session</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Child</th>
+            <th>Activity</th>
+            <th>Date</th>
+            <th>Score</th>
+            <th>Notes</th>
+            <th>Duration_minutes</th>
+            
+        </tr>
+    </thead>
+    <tbody>
+        {% for session in sessions %}
+        <tr>
+            <td>{{ session.child|title }}</td>
+            <td>{{ session.activity }}</td>
+            <td>{{ session.date }}</td>
+            <td>{{ session.score }}</td>
+            <td>{{ session.notes }}</td>
+            <td>{{ session.duration_minutes }}</td>
+            <td>
+                <a href="{% url 'session-edit' session.id %}" class="btn btn-primary btn-sm">Edit</a>
+                <a href="{% url 'session-delete' session.id %}" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">No Sessions yet.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

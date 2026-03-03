@@ -1,0 +1,15 @@
+
+{% extends 'KidTrack/base.html' %}
+
+{% block title %}Delete activity{% endblock %}
+{% block header %}Delete activity{% endblock %}
+
+{% block content %}
+<p>Are you sure you want to delete <strong>{{ object.name }}</strong>?</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    <a href="{% url 'activity-list' %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

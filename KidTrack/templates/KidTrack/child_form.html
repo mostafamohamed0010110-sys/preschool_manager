@@ -1,0 +1,20 @@
+<!-- templates/child_form.html -->
+{% extends 'KidTrack/base.html' %}
+
+{% block title %}Child Form{% endblock %}
+{% block header %}
+    {% if view.object %}
+        Edit Child: {{ view.object.name }}
+    {% else %}
+        Add New Child
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success">Save</button>
+    <a href="{% url 'child-list' %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

@@ -1,0 +1,20 @@
+
+{% extends 'KidTrack/base.html' %}
+
+{% block title %}session Form{% endblock %}
+{% block header %}
+    {% if view.object %}
+        Edit session: {{ view.object.name }}
+    {% else %}
+        Add New session
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success">Save</button>
+    <a href="{% url 'session-list' %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

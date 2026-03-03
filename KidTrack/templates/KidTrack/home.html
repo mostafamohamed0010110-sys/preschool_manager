@@ -1,0 +1,28 @@
+{% extends 'KidTrack/base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+{% block header %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="row">
+
+    <div class="col-md-3">
+        <a href="{% url 'child-list' %}" class="btn btn-primary w-100">Manage Children</a>
+    </div>
+
+    <div class="col-md-3">
+        <a href="{% url 'activity-list' %}" class="btn btn-success w-100">Manage Activities</a>
+    </div>
+
+    <div class="col-md-3">
+        <a href="{% url 'session-list' %}" class="btn btn-warning w-100">Manage Sessions</a>
+    </div>
+
+    <div class="col-md-3">
+        <a href="{% url 'attendance-list' %}" class="btn btn-danger w-100">Manage Attendance</a>
+    </div>
+
+</div>
+
+{% endblock %}
